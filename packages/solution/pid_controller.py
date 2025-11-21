@@ -42,9 +42,20 @@ class PIDController():
         # as well as self_prev_int_heading to track the integral term
         # self.prev_e_heading the previous error. But note that you
         # should be the one to update them also.
+        # error = theta_ref - theta_curr
+        # note: theta bounded between [-pi, pi]
+        error = np.arctan2(np.sin(theta_ref - theta_curr), np.cos(theta_ref - theta_curr))
+
+        error_integral = self.prev_int_heading + error * delta_t
+        error_derivative = (error - self.prev_e_heading) / delta_t if delta_t > 0 else 0.0
+        
+        omega = self.kp * error + self.ki * error_integral + self.kd * error_derivative
+
+        self.prev_e_heading = error
+        self.prev_int_heading = error_integral
 
         v = v_ref
-        omega = np.random.uniform(-8.0, 8.0)
+        # omega = np.random.uniform(-8.0, 8.0)
         return v, omega
 
     def OffsetControl(self,
@@ -73,7 +84,16 @@ class PIDController():
         # self.prev_e_offset the previous error. But note that you
         # should be the one to update them also.
 
-        omega = np.random.uniform(-8.0, 8.0)
+        error = y_ref - y_curr
+        error_integral = self.prev_int_offset + error * delta_t
+        error_derivative = (error - self.prev_e_offset) / delta_t if delta_t > 0 else 0.0
+
+        # omega = np.random.uniform(-8.0, 8.0)
+        omega = self.kp * error + self.ki * error_integral + self.kd + error_derivative
+
+        self.prev_e_offset = error
+        self.prev_int_heading = error_integral
+
         v = v_ref
         return v, omega
 
