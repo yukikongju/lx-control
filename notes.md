@@ -33,5 +33,23 @@ solved with `docker rm "68fe32e3ff56fccf26a25351062d7db4d709169e88cc56986afa784b
 # testing
 > dts code workbench -m -R bobbyvirt 
 > dts code vnc -R bobbyvirt
-
 ```
+
+## Final results
+
+For virtual bot:
+```
+> dts duckiebot virtual start bobbyvirt
+> dts code start_matrix
+
+
+> dts code build -R bobbyvirt
+> dts duckiebot keyboard_control bobbyvirt
+> dts code workbench -m -R bobbyvirt 
+> code: quackquack
+> dts code vnc -R bobbyvirt
+```
+
+For physical duckiebot:
+
+
